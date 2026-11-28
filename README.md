@@ -135,4 +135,16 @@ Captures Snowsight du jour 3, faites le 2026-11-28 :
 
 ### Écarts avec le contrat
 
-_À compléter depuis `docs/VEILLE.md`, section 4._
+Le contrat (`CONTRAT_GOUVERNANCE.md`) n'est pas modifié. Confronté aux textes dans `docs/VEILLE.md` (section 4, avec les sources), il laisse neuf écarts, signalés ici avec une proposition. Les questions qui relèvent d'un juriste sont dans la section 5 de la même note.
+
+| # | Règle du contrat | Écart | Proposition |
+|---|---|---|---|
+| 1 | R1, 5 ans après la fin du contrat | La durée est défendable, mais elle s'appuie sur le droit du travail français (registre unique du personnel) pour des contrats signés à New York | Faire confirmer la durée au regard des obligations de l'employeur américain, et l'écrire dans le registre |
+| 2 | R1 | Pas d'archivage intermédiaire : un chauffeur parti reste 5 ans dans les tables actives, lu comme un chauffeur en poste | Réserver les chauffeurs partis au service paie, ou assumer le choix par écrit |
+| 3 | R2, Time Travel à 1 jour | La suppression n'est effective qu'au bout de 8 jours : le contrat ne mentionne pas les 7 jours de Fail-safe, qu'on ne peut pas raccourcir | Écrire « 8 jours » dans le contrat ; c'est fait dans `docs/REGISTRE.md` |
+| 4 | R3, stage vidé | Le fichier d'origine (poste de dépôt, envoi depuis New York) n'est couvert par aucune règle | Une durée de vie pour le fichier source, et sa suppression après chargement |
+| 5 | Matrice des accès | Les profils sont fixés, pas leur revue annuelle ni le retrait des droits obsolètes | Rejouer chaque année `snowflake/verif/03_verif_roles.sql` et relire `SHOW GRANTS` |
+| 6 | Matrice des accès | « Rien » pour l'administrateur n'est pas garanti par la technique : `SYSADMIN` et `ACCOUNTADMIN` héritent du rôle des outils et peuvent l'endosser ; l'audit le montre après coup | L'écrire dans le contrat, et faire relire l'audit par une personne qui n'administre pas le compte |
+| 7 | Matrice des accès | L'analyste ne nomme personne, mais `driver_id`, le dépôt, les dates d'embauche et l'année de naissance, lus ensemble, peuvent désigner un chauffeur : ses données restent personnelles | Le dire dans le contrat ; si l'analyse n'a pas besoin du niveau individuel, lui donner des agrégats |
+| 8 | Règles de qualité | Les anomalies sont mesurées, pas corrigées, et personne n'est prévenu | Un retour vers le service RH, qui seul peut corriger le fichier |
+| 9 | Règles de qualité | Quatre des huit règles sont en place (le contrat en demande trois) ; `dates_coherentes` n'en fait pas partie, alors que R1 repose sur `end_date` | L'ajouter en priorité |
