@@ -95,6 +95,13 @@ Captures Snowsight des tags de `DIM_DRIVER` : `docs/capture_tags_dim_driver.png`
 
 Capture de la même requête lue par trois rôles : `docs/capture_meme_requete_deux_roles.png` (sortie de la CLI `snow`, rendue en image). La requête compte par dépôt les chauffeurs, les e-mails en clair et les dates de naissance absentes, sans afficher une seule valeur personnelle : `RH_PAIE` voit 3 dépôts, 400 chauffeurs, 400 e-mails en clair ; `RESP_DEPOT_QUEENS` voit Queens seul, 161 chauffeurs, 0 e-mail en clair, 161 dates absentes ; `ANALYSTE` voit les 3 dépôts, 0 e-mail en clair, 0 date absente (l'année est conservée). La capture date du 2026-11-24, avant la purge R1 : les mêmes requêtes rendent aujourd'hui 354 et 143 chauffeurs.
 
+Captures Snowsight du jour 3, faites le 2026-11-28 :
+
+- `docs/capture_lignage_mart_driver_monthly.png` : l'onglet Lineage de `MART_DRIVER_MONTHLY`, de `RAW.DRIVERS` et `RAW.DRIVER_SHIFTS` aux vues de staging, puis `DIM_DRIVER`, puis le mart.
+- `docs/capture_graphe_taches.png` : l'exécution du graphe à 15:33, `T_PURGE`, `T_QUALITE` et `T_TABLES` réussies, dans l'ordre.
+- `docs/capture_qualite_resultats.png` : les 16 lignes de `QUALITE_RESULTATS`, quatre exécutions de quatre règles ; celle de 15:33:44 porte le seuil abaissé à 10 et `service_rattache` en `ALERTE`, c'est la preuve du blocage.
+- `docs/capture_audit.png` : le résultat de la requête finale de `06_audit.sql`, qui a lu `DIM_DRIVER` sur sept jours et avec quel rôle.
+
 ### Choix et limites
 
 - **Script de copie fourni rendu rejouable.** `chargement_rh_2_copier.sql` désignait les fichiers par `FILES = ('drivers.csv')`. Combiné à `PURGE = TRUE`, il échouait à la relance (« Remote file was not found ») : le fichier purgé est exigé nommément. Remplacé par `PATTERN = '.*drivers[.]csv'`, qui charge ce qui correspond et traite zéro fichier sans erreur. La vérification finale tient en une requête (`LIST ->> SELECT`), lisible d'un coup dans Snowsight.
