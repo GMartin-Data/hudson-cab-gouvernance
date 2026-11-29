@@ -11,7 +11,7 @@ USE WAREHOUSE NYC_TAXI_WH;
 
 -- 1. La table
 COMMENT ON TABLE NYC_TAXI.RAW.DRIVER_SHIFTS IS
-  'Services (prises de poste) des chauffeurs, copiés tels quels : 1 ligne = 1 service déclaré (25 951 lignes de janvier à mars 2025, dont des doublons d''identifiant). Source : data/driver_shifts.csv, chargé par COPY INTO sans transformation. Ne désigne un chauffeur que par son identifiant interne (driver_id) : pseudonymisé, mais l''activité d''une personne, soumise à la règle R1. Responsable : équipe data de Hudson Cab Europe.';
+  'Services (prises de poste) des chauffeurs, copiés tels quels : 1 ligne = 1 service déclaré (25 951 lignes de janvier à mars 2025, dont des doublons d''identifiant). Source : data/driver_shifts.csv, chargé par COPY INTO sans transformation. Ne désigne un chauffeur que par son identifiant interne (driver_id) : pseudonymisé, mais l''activité d''une personne, soumise à la règle R1. Conservation : 5 ans après la fin du contrat (R1), durée fixée par le contrat de gouvernance. Pour l''activité, les textes de la paie ne la fondent pas : un bulletin se garde 5 ans, sans point de départ dans le texte (code du travail, L. 3243-4), une pièce de calcul des cotisations au moins 6 ans à compter de sa date (code de la sécurité sociale, L. 243-16) ; aucun des deux ne compte depuis la fin du contrat. Écart signalé dans le README ; textes de droit français, à confirmer pour des contrats signés à New York. Responsable : équipe data de Hudson Cab Europe.';
 
 -- 2. Les tags de table
 ALTER TABLE NYC_TAXI.RAW.DRIVER_SHIFTS SET TAG

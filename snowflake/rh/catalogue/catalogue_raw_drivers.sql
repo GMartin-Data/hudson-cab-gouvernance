@@ -12,7 +12,7 @@ USE WAREHOUSE NYC_TAXI_WH;
 
 -- 1. La table
 COMMENT ON TABLE NYC_TAXI.RAW.DRIVERS IS
-  'Fichier du personnel chauffeur de Hudson Cab Partners, copié tel quel : 1 ligne = 1 chauffeur (400 lignes), en poste ou parti. Source : data/drivers.csv, fourni par la RH de New York, chargé par COPY INTO sans aucune transformation (casse, espaces et vides d''origine conservés). Rechargé à chaque nouveau fichier RH. Données personnelles directes : à ne lire qu''avec un rôle habilité. Responsable : équipe data de Hudson Cab Europe.';
+  'Fichier du personnel chauffeur de Hudson Cab Partners, copié tel quel : 1 ligne = 1 chauffeur (400 lignes dans le fichier source, 354 après la purge R1 du 2026-11-28), en poste ou parti. Source : data/drivers.csv, fourni par la RH de New York, chargé par COPY INTO sans aucune transformation (casse, espaces et vides d''origine conservés). Rechargé à chaque nouveau fichier RH. Données personnelles directes : à ne lire qu''avec un rôle habilité. Conservation : 5 ans après la fin du contrat (R1). Repère : les mentions du registre unique du personnel se gardent 5 ans après le départ (code du travail, R. 1221-26) ; texte de droit français, à confirmer pour des contrats signés à New York. Responsable : équipe data de Hudson Cab Europe.';
 
 -- 2. Les colonnes
 COMMENT ON COLUMN NYC_TAXI.RAW.DRIVERS.driver_id          IS 'Identifiant interne du chauffeur attribué par la RH (lettre D puis quatre chiffres). Clé de la table et clé de jointure avec les services. Permet de retrouver la personne dans tout l''entrepôt.';

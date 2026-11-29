@@ -1,9 +1,10 @@
 -- =====================================================================
 -- 02_verif_catalogue.sql — le test du catalogue, écrit avant les fiches (jour 1, étape 11).
 -- Ce qui doit être vrai : chaque table du domaine RH et DIM_DEPOT ont une description, un tag SENSIBILITE
--- et un tag DUREE_CONSERVATION ; aucune colonne de DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS n'est sans
--- description ; le tag DONNEE_PERSONNELLE est posé sur chaque colonne personnelle de l'inventaire
--- (docs/REGISTRE.md, partie 1), et seulement sur elles.
+-- et un tag DUREE_CONSERVATION ; la description des quatre tables RH dit sur quoi repose la durée de
+-- conservation ; aucune colonne de DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS n'est sans description ; le tag
+-- DONNEE_PERSONNELLE est posé sur chaque colonne personnelle de l'inventaire (docs/REGISTRE.md, partie 1),
+-- et seulement sur elles.
 -- Rôle : TRANSFORMER, propriétaire des tables : INFORMATION_SCHEMA ne montre que ce que le rôle a le droit de voir.
 -- Rejouable. Avant les fiches : des lignes KO. C'est bon quand : toutes les lignes affichent statut = OK.
 -- =====================================================================
@@ -34,6 +35,18 @@ attendu AS (
             WHERE (table_schema, table_name) IN (('RAW','DRIVERS'), ('RAW','DRIVER_SHIFTS'),
                                                  ('MARTS','DIM_DRIVER'), ('MARTS','MART_DRIVER_MONTHLY'), ('MARTS','DIM_DEPOT'))
               AND comment IS NOT NULL AND comment <> '') AS obtenu
+    UNION ALL
+    -- La description dit sur quoi repose la durée de conservation, table par table (docs/VEILLE.md, fiche 4).
+    -- Identité et dates : le registre du personnel compte depuis le départ, comme R1. Activité : les durées de la
+    -- paie comptent par document, pas depuis le départ ; la description doit dire qu'elles ne fondent pas R1.
+    SELECT 'Description de table : les quatre tables RH disent sur quoi repose leur durée de conservation, ou qu''aucun texte ne la fonde', 4,
+           (SELECT COUNT(*) FROM NYC_TAXI.INFORMATION_SCHEMA.TABLES
+            WHERE comment LIKE '%Conservation : 5 ans après la fin du contrat (R1)%'
+              AND (   ((table_schema, table_name) IN (('RAW','DRIVERS'), ('MARTS','DIM_DRIVER'))
+                       AND comment LIKE '%R. 1221-26%')
+                   OR ((table_schema, table_name) IN (('RAW','DRIVER_SHIFTS'), ('MARTS','MART_DRIVER_MONTHLY'))
+                       AND comment LIKE '%L. 3243-4%' AND comment LIKE '%L. 243-16%'
+                       AND comment LIKE '%aucun des deux ne compte depuis la fin du contrat%')))
     UNION ALL
     -- Descriptions de colonne (fiches complètes + modèle du kit)
     SELECT 'Colonnes sans description dans DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS', 0,
