@@ -2,7 +2,7 @@
 -- 02_verif_catalogue.sql — le test du catalogue, écrit avant les fiches (jour 1, étape 11).
 -- Ce qui doit être vrai : chaque table du domaine RH et DIM_DEPOT ont une description, un tag SENSIBILITE
 -- et un tag DUREE_CONSERVATION ; la description des quatre tables RH dit sur quoi repose la durée de
--- conservation ; aucune colonne de DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS n'est sans description ; le tag
+-- conservation ; aucune colonne de DIM_DEPOT, DIM_DRIVER, MART_DRIVER_MONTHLY et RAW.DRIVERS n'est sans description ; le tag
 -- DONNEE_PERSONNELLE est posé sur chaque colonne personnelle de l'inventaire (docs/REGISTRE.md, partie 1),
 -- et seulement sur elles.
 -- Rôle : TRANSFORMER, propriétaire des tables : INFORMATION_SCHEMA ne montre que ce que le rôle a le droit de voir.
@@ -49,9 +49,10 @@ attendu AS (
                        AND comment LIKE '%aucun des deux ne compte depuis la fin du contrat%')))
     UNION ALL
     -- Descriptions de colonne (fiches complètes + modèle du kit)
-    SELECT 'Colonnes sans description dans DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS', 0,
+    SELECT 'Colonnes sans description dans DIM_DEPOT, DIM_DRIVER, MART_DRIVER_MONTHLY et RAW.DRIVERS', 0,
            (SELECT COUNT(*) FROM NYC_TAXI.INFORMATION_SCHEMA.COLUMNS
-            WHERE (table_schema, table_name) IN (('MARTS','DIM_DEPOT'), ('MARTS','DIM_DRIVER'), ('RAW','DRIVERS'))
+            WHERE (table_schema, table_name) IN (('MARTS','DIM_DEPOT'), ('MARTS','DIM_DRIVER'),
+                                                 ('MARTS','MART_DRIVER_MONTHLY'), ('RAW','DRIVERS'))
               AND (comment IS NULL OR comment = ''))
     UNION ALL
     -- Tags de table
