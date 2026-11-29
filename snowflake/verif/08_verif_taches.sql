@@ -7,7 +7,8 @@
 --   la dernière exécution a enregistré une ligne par règle dans QUALITE_RESULTATS, avec la mesure, le seuil et le
 --   statut attendus ; chaque exécution enregistre ses quatre lignes, statut OK ou ALERTE, rien d'autre ;
 --   le blocage a été prouvé et il en reste une trace : une mesure de service_rattache enregistrée en ALERTE sous
---   un seuil abaissé (snowflake/verif/09_preuve_blocage.sql), donc écrite AVANT que la tâche n'échoue.
+--   un seuil abaissé (snowflake/verif/09_preuve_blocage.sql), donc écrite AVANT que la tâche n'échoue ;
+--   aucune exécution, même ancienne, n'a mesuré une règle avec un seuil relevé au-dessus de celui du contrat.
 -- L'état de la racine (activée ou suspendue) n'est pas testé : elle est suspendue en fin de brief pour ne pas
 -- consommer de crédits, et se lance à la main (EXECUTE TASK fonctionne sur une racine suspendue).
 -- Que les règles tiennent après les tâches (politiques, tags, volumes) : verif/02, 04, 05 et 07, rejoués ensuite.
@@ -74,6 +75,12 @@ SHOW TASKS IN SCHEMA NYC_TAXI.MARTS
         SELECT 'QUALITE_RESULTATS : le blocage est tracé (service_rattache en ALERTE sous un seuil abaissé, mesure écrite avant l''erreur)', 1,
                (SELECT IFF(COUNT(*) >= 1, 1, 0) FROM NYC_TAXI.GOUVERNANCE.QUALITE_RESULTATS
                 WHERE regle = 'service_rattache' AND statut = 'ALERTE' AND seuil < 50 AND nb_anomalies > seuil)
+        UNION ALL
+        -- USING CONFIG abaisse le seuil pour la preuve du blocage, mais permet aussi de le relever : une exécution
+        -- passée ainsi reconstruirait MARTS malgré un dépassement, et l'exécution suivante remettrait tout au vert.
+        SELECT 'QUALITE_RESULTATS : aucune mesure prise avec un seuil relevé au-dessus de celui du contrat (50 pour service_rattache, 0 ailleurs)', 0,
+               (SELECT COUNT(*) FROM NYC_TAXI.GOUVERNANCE.QUALITE_RESULTATS
+                WHERE seuil > IFF(regle = 'service_rattache', 50, 0))
         UNION ALL
         SELECT 'QUALITE_RESULTATS : chaque exécution a enregistré exactement une ligne par règle', 0,
                (SELECT COUNT(*) FROM (SELECT mesure_le FROM NYC_TAXI.GOUVERNANCE.QUALITE_RESULTATS
