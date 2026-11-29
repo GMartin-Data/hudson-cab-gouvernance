@@ -36,14 +36,17 @@ attendu AS (
                                                  ('MARTS','DIM_DRIVER'), ('MARTS','MART_DRIVER_MONTHLY'), ('MARTS','DIM_DEPOT'))
               AND comment IS NOT NULL AND comment <> '') AS obtenu
     UNION ALL
-    -- La durée de conservation est justifiée dans la description, table par table (docs/VEILLE.md, fiche 4)
-    SELECT 'Description de table : les quatre tables RH disent sur quoi repose leur durée de conservation', 4,
+    -- La description dit sur quoi repose la durée de conservation, table par table (docs/VEILLE.md, fiche 4).
+    -- Identité et dates : le registre du personnel compte depuis le départ, comme R1. Activité : les durées de la
+    -- paie comptent par document, pas depuis le départ ; la description doit dire qu'elles ne fondent pas R1.
+    SELECT 'Description de table : les quatre tables RH disent sur quoi repose leur durée de conservation, ou qu''aucun texte ne la fonde', 4,
            (SELECT COUNT(*) FROM NYC_TAXI.INFORMATION_SCHEMA.TABLES
             WHERE comment LIKE '%Conservation : 5 ans après la fin du contrat (R1)%'
               AND (   ((table_schema, table_name) IN (('RAW','DRIVERS'), ('MARTS','DIM_DRIVER'))
-                       AND comment LIKE '%R. 1221-26%')                -- identité et dates : registre du personnel
+                       AND comment LIKE '%R. 1221-26%')
                    OR ((table_schema, table_name) IN (('RAW','DRIVER_SHIFTS'), ('MARTS','MART_DRIVER_MONTHLY'))
-                       AND comment LIKE '%L. 3243-4%')))               -- activité et recettes : durées de la paie
+                       AND comment LIKE '%L. 3243-4%' AND comment LIKE '%L. 243-16%'
+                       AND comment LIKE '%aucun des deux ne compte depuis la fin du contrat%')))
     UNION ALL
     -- Descriptions de colonne (fiches complètes + modèle du kit)
     SELECT 'Colonnes sans description dans DIM_DEPOT, DIM_DRIVER et RAW.DRIVERS', 0,
