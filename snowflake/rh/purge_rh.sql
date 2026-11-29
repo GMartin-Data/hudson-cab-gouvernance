@@ -13,6 +13,10 @@ USE SECONDARY ROLES NONE;
 USE ROLE TRANSFORMER;
 USE WAREHOUSE NYC_TAXI_WH;
 
+-- L'échéance se compte en heure de Paris, comme dans T_PURGE (TIMEZONE de la tâche) : sans cela CURRENT_DATE()
+-- suit le fuseau du compte (America/Los_Angeles), en retard de 9 heures sur le jour de l'échéance.
+ALTER SESSION SET TIMEZONE = 'Europe/Paris';
+
 -- ===================================================================== 1. Compter avant de supprimer
 SELECT
     (SELECT COUNT(*) FROM NYC_TAXI.RAW.DRIVERS

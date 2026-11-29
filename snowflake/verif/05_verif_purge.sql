@@ -15,6 +15,9 @@ USE SECONDARY ROLES NONE;
 USE ROLE TRANSFORMER;
 USE WAREHOUSE NYC_TAXI_WH;
 
+-- Même jour que la purge : CURRENT_DATE() en heure de Paris, comme purge_rh.sql et T_PURGE.
+ALTER SESSION SET TIMEZONE = 'Europe/Paris';
+
 WITH attendu AS (
     -- R1 : plus de chauffeur échu, dans la source et dans sa copie
     SELECT 'RAW.DRIVERS : aucun chauffeur parti depuis 5 ans ou plus' AS verification, 0 AS attendu,
