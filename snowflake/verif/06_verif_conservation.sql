@@ -49,7 +49,10 @@ SHOW PARAMETERS LIKE 'DATA_RETENTION_TIME_IN_DAYS' IN TABLE NYC_TAXI.RAW.DRIVERS
       ORDER BY statut, verification;   -- 'KO' < 'OK' : les échecs d'abord
 
 -- R2 dans les faits : la lecture à 2 jours (172 800 secondes) doit être refusée, table par table. Le bloc attrape
--- l'erreur attendue, sans quoi la CLI s'arrêterait à la première ; toute autre erreur sort en KO. Les littéraux
+-- l'erreur attendue, sans quoi la CLI s'arrêterait à la première ; toute autre erreur sort en KO.
+-- Limite : Snowflake rend la même erreur (000707) quand l'instant demandé précède la création de la table. Sur une
+-- table de moins de 2 jours, ce bloc sort donc OK quelle que soit la rétention : seuls les contrôles du haut
+-- (value = 1, level = TABLE) prouvent alors R2. Les littéraux
 -- s'écrivent sans espace devant KO : la CLI écho le texte du script, et le critère grep -c ' KO ' ne doit compter
 -- que les cellules de résultat.
 EXECUTE IMMEDIATE $$
