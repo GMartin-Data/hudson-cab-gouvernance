@@ -32,7 +32,8 @@ SELECT qh.role_name AS role,
        LISTAGG(DISTINCT LOWER(col.value:columnName::STRING), ', ')
            WITHIN GROUP (ORDER BY LOWER(col.value:columnName::STRING)) AS colonnes_lues
 FROM lectures l
-JOIN SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY qh ON qh.query_id = l.query_id,
+-- LEFT JOIN, comme dans la requête 2 : une lecture sans ligne dans QUERY_HISTORY reste comptée, sous un rôle vide.
+LEFT JOIN SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY qh ON qh.query_id = l.query_id,
      LATERAL FLATTEN(input => l.colonnes) col                          -- une ligne par colonne lue
 GROUP BY qh.role_name
 ORDER BY role;
