@@ -153,7 +153,7 @@ Délai réel entre l'exécution de la purge et la disparition définitive d'une 
 
 ### Limites connues
 
-- **R1 ne borne pas les données d'activité.** La durée compte depuis la fin du contrat : les services d'un chauffeur en poste se gardent sans limite, alors que les textes de la paie comptent par document (`docs/VEILLE.md`, écart 10).
+- **R1 ne borne pas les données d'activité.** La durée compte depuis la fin du contrat : les services d'un chauffeur en poste se gardent sans limite, alors que les textes de la paie comptent par document (`docs/VEILLE.md`, écart 10). Les 25 services dont le chauffeur est inconnu n'ont, eux, aucune échéance (écart 11).
 - **Pas d'archivage intermédiaire.** Un chauffeur parti reste cinq ans dans les tables actives, lisible par la paie et par le responsable de son dépôt comme un chauffeur en poste (`docs/VEILLE.md`, fiche 1).
 - **Les colonnes de vie professionnelle ne sont pas masquées.** `depot`, `hire_date`, `end_date`, `is_active`, `tenure_years` et l'activité n'ont pas de valeur dans le tag du contrat : l'analyste les lit en clair, à côté d'un `driver_id` visible. Leur protection tient à l'accès par ligne et à la purge.
 - **Les rôles d'administration peuvent contourner les règles.** `SYSADMIN` et `ACCOUNTADMIN` héritent du rôle des outils : un `USE ROLE TRANSFORMER` leur ouvre tout. L'audit le montre après coup, rien ne l'empêche, et aucune alerte n'est envoyée.
