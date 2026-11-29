@@ -13,7 +13,7 @@ USE WAREHOUSE NYC_TAXI_WH;
 
 -- 1. La table
 COMMENT ON TABLE NYC_TAXI.MARTS.DIM_DRIVER IS
-  'Dimension chauffeur : 1 ligne = 1 chauffeur (400 lignes avant purge), en poste ou parti, avec ses coordonnées normalisées et deux colonnes calculées (en poste ou non, ancienneté). Source : STAGING.STG_RH__DRIVERS, elle-même lue de RAW.DRIVERS. Reconstruite à chaque exécution de dim_driver.sql (INSERT OVERWRITE). Données personnelles directes : lue par les rôles métier selon la matrice des accès du contrat. Responsable : équipe data de Hudson Cab Europe.';
+  'Dimension chauffeur : 1 ligne = 1 chauffeur (400 lignes avant la purge R1, 354 après celle du 2026-11-28), en poste ou parti, avec ses coordonnées normalisées et deux colonnes calculées (en poste ou non, ancienneté). Source : STAGING.STG_RH__DRIVERS, elle-même lue de RAW.DRIVERS. Reconstruite à chaque exécution de dim_driver.sql (INSERT OVERWRITE). Données personnelles directes : lue par les rôles métier selon la matrice des accès du contrat. Conservation : 5 ans après la fin du contrat (R1). Repère : les mentions du registre unique du personnel se gardent 5 ans après le départ (code du travail, R. 1221-26) ; texte de droit français, à confirmer pour des contrats signés à New York. Responsable : équipe data de Hudson Cab Europe.';
 
 -- 2. Les colonnes
 COMMENT ON COLUMN NYC_TAXI.MARTS.DIM_DRIVER.driver_id          IS 'Identifiant interne du chauffeur (lettre D puis quatre chiffres). Clé de la dimension et clé de jointure avec MART_DRIVER_MONTHLY.';

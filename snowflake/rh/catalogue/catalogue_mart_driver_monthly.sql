@@ -13,7 +13,7 @@ USE WAREHOUSE NYC_TAXI_WH;
 
 -- 1. La table
 COMMENT ON TABLE NYC_TAXI.MARTS.MART_DRIVER_MONTHLY IS
-  'Activité mensuelle de chaque chauffeur : 1 ligne = 1 chauffeur x 1 mois x 1 dépôt (914 lignes), avec le nombre de services, les heures, les courses et la recette. Source : STAGING.STG_RH__DRIVER_SHIFTS agrégée, jointe à DIM_DRIVER pour le nom complet. Reconstruite à chaque exécution de mart_driver_monthly.sql (INSERT OVERWRITE). Contient un nom en clair (driver_name) : si DIM_DRIVER est masquée pour le rôle qui reconstruit, cette colonne se remplit de valeurs masquées sans erreur. Responsable : équipe data de Hudson Cab Europe.';
+  'Activité mensuelle de chaque chauffeur : 1 ligne = 1 chauffeur x 1 mois x 1 dépôt (914 lignes), avec le nombre de services, les heures, les courses et la recette. Source : STAGING.STG_RH__DRIVER_SHIFTS agrégée, jointe à DIM_DRIVER pour le nom complet. Reconstruite à chaque exécution de mart_driver_monthly.sql (INSERT OVERWRITE). Contient un nom en clair (driver_name) : si DIM_DRIVER est masquée pour le rôle qui reconstruit, cette colonne se remplit de valeurs masquées sans erreur. Conservation : 5 ans après la fin du contrat (R1). Repère : les durées de la paie, 5 ans pour les bulletins (code du travail, L. 3243-4) et 6 ans pour le calcul des cotisations (code de la sécurité sociale, L. 243-16) ; textes de droit français, à confirmer pour des contrats signés à New York. Responsable : équipe data de Hudson Cab Europe.';
 
 -- 2. Les tags de table
 ALTER TABLE NYC_TAXI.MARTS.MART_DRIVER_MONTHLY SET TAG
