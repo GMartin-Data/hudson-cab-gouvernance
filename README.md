@@ -139,7 +139,7 @@ Le contrat (`CONTRAT_GOUVERNANCE.md`) n'est pas modifié. Confronté aux textes 
 
 | # | Règle du contrat | Écart | Proposition |
 |---|---|---|---|
-| 1 | R1, 5 ans après la fin du contrat | La durée est défendable, mais elle s'appuie sur le droit du travail français (registre unique du personnel) pour des contrats signés à New York | Faire confirmer la durée au regard des obligations de l'employeur américain, et l'écrire dans le registre |
+| 1 | R1, 5 ans après la fin du contrat | La durée est défendable, mais elle s'appuie sur le droit du travail français (registre unique du personnel) pour des contrats signés à New York, où la loi demande à l'employeur de garder ses registres de paie au moins 6 ans | Faire confirmer la durée au regard des obligations de l'employeur américain, et l'écrire dans le registre |
 | 2 | R1 | Pas d'archivage intermédiaire : un chauffeur parti reste 5 ans dans les tables actives, lu comme un chauffeur en poste | Réserver les chauffeurs partis au service paie, ou assumer le choix par écrit |
 | 3 | R2, Time Travel à 1 jour | La suppression n'est effective qu'au bout de 8 jours : le contrat ne mentionne pas les 7 jours de Fail-safe, qu'on ne peut pas raccourcir | Écrire « 8 jours » dans le contrat ; c'est fait dans `docs/REGISTRE.md` |
 | 4 | R3, stage vidé | Le fichier d'origine (poste de dépôt, envoi depuis New York) n'est couvert par aucune règle | Une durée de vie pour le fichier source, et sa suppression après chargement |
