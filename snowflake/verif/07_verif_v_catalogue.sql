@@ -36,8 +36,8 @@ attendu AS (
     UNION ALL SELECT 'TRANSFORMER : autant de lignes que de colonnes dans INFORMATION_SCHEMA pour ces 3 tables', (SELECT COUNT(*) FROM v),
               (SELECT COUNT(*) FROM NYC_TAXI.INFORMATION_SCHEMA.COLUMNS
                WHERE table_schema = 'MARTS' AND table_name IN ('DIM_DRIVER', 'MART_DRIVER_MONTHLY', 'DIM_DEPOT'))
-    UNION ALL SELECT 'TRANSFORMER : les 16 colonnes de DIM_DRIVER et DIM_DEPOT ont leur description (fiches complètes)', 16,
-              (SELECT COUNT(*) FROM v WHERE table_name IN ('DIM_DRIVER', 'DIM_DEPOT') AND description <> '')
+    UNION ALL SELECT 'TRANSFORMER : les 24 colonnes ont leur description (les trois fiches de MARTS sont complètes)', 24,
+              (SELECT COUNT(*) FROM v WHERE description <> '')
     UNION ALL SELECT 'TRANSFORMER : valeurs des tags de table (confidentiel sur 20 colonnes, interne sur les 4 de DIM_DEPOT)', 24,
               (SELECT COUNT(*) FROM v WHERE (table_name IN ('DIM_DRIVER', 'MART_DRIVER_MONTHLY') AND sensibilite = 'confidentiel')
                                          OR (table_name = 'DIM_DEPOT' AND sensibilite = 'interne'))
